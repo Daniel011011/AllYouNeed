@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=380">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>AI Reader 1.2.0 设置</h1>
+    </header>
+
+    <p class="tip">在任意网页右侧的 📄 按钮上点击即可一键 AI 总结。提取框可拖动标题栏移动、右键选中文本总结、总结剪贴板内容。</p>
+
+    <section class="config-panel">
+      <div class="form-row">
+        <label>API 供应商</label>
+        <select id="provider">
+          <option value="openai">OpenAI</option>
+          <option value="deepseek" selected>DeepSeek</option>
+          <option value="mimo">小米 MiMo</option>
+          <option value="dashscope">通义（DashScope）</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label>模型</label>
+        <input type="text" id="model" placeholder="deepseek-flash">
+      </div>
+      <div class="form-row">
+        <label>API Key</label>
+        <input type="password" id="apiKey" placeholder="sk-..." autocomplete="off">
+      </div>
+      <div class="form-row">
+        <label>接口地址</label>
+        <input type="text" id="endpoint" placeholder="https://api.deepseek.com">
+      </div>
+    </section>
+
+    <section class="prompt-section">
+      <label for="prompt">自定义提示词</label>
+      <textarea id="prompt" rows="4" placeholder="留空则使用默认提示词&#10;&#10;可用变量：{{title}} {{content}} {{url}}"></textarea>
+    </section>
+
+    <div id="status" class="status"></div>
+  </div>
+  <script src="core.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
